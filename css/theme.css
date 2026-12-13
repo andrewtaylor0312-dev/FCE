@@ -1,0 +1,156 @@
+/* Khai báo 3 tông màu chủ đạo */
+:root {
+  --bg-chill: #012A23;       /* Xanh chill đậm */
+  --surface-bone: #F9EFD8;   /* Trắng xương ấm */
+  --accent-magenta: #C12589; /* Magenta điểm nhấn */
+  --text-dark: #012A23;
+  --text-light: #F9EFD8;
+  --border-soft: rgba(1, 42, 35, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg-chill);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+/* Bố cục tổng thể: Menu trái + Nội dung phải */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Cột Menu bên trái */
+.sidebar {
+  width: 270px;
+  background-color: var(--bg-chill);
+  color: var(--text-light);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  border-right: 1px solid rgba(249, 239, 216, 0.15);
+}
+
+.brand .badge {
+  display: inline-block;
+  background-color: var(--accent-magenta);
+  color: var(--text-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.brand h1 {
+  font-size: 1.5rem;
+  color: var(--text-light);
+}
+
+/* Các nút chọn 6 mục */
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid rgba(249, 239, 216, 0.2);
+  color: var(--text-light);
+  padding: 12px 16px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  border-color: var(--accent-magenta);
+  background-color: rgba(193, 37, 137, 0.15);
+}
+
+/* Nút đang được chọn sẽ nổi bật màu Magenta */
+.nav-btn.active {
+  background-color: var(--accent-magenta);
+  border-color: var(--accent-magenta);
+  color: var(--text-light);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(193, 37, 137, 0.35);
+}
+
+/* Khu vực nội dung chính nền Trắng xương */
+.main-content {
+  flex: 1;
+  background-color: var(--surface-bone);
+  margin: 16px 16px 16px 0;
+  border-radius: 20px;
+  padding: 36px 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Ẩn/hiện từng mục */
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+.tab-panel h2 {
+  font-size: 1.75rem;
+  color: var(--bg-chill);
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent-magenta);
+}
+
+.tab-panel p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tự động co giãn gọn trên điện thoại / iPad màn hình dọc */
+@media (max-width: 768px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    padding: 20px;
+    border-right: none;
+    border-bottom: 1px solid rgba(249, 239, 216, 0.15);
+  }
+  .nav-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    flex: 1 1 45%;
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+  .main-content {
+    margin: 12px;
+    padding: 24px 20px;
+  }
+}
